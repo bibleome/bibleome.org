@@ -1,23 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1024" height="1024" fill="none">
-  <rect width="512" height="512" fill="#15253A"/>
-  <!-- Minimalist Ancient Horizontal Scroll (clean open silhouette, zero inner divider lines) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="96" fill="#15253A"/>
   <g stroke="#F8F4EC" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round">
-    <!-- Top & bottom horizontal parchment edges -->
     <line x1="114" y1="132" x2="398" y2="132"/>
     <line x1="114" y1="380" x2="398" y2="380"/>
-
-    <!-- Left outer vertical edge & inward-curling volutes -->
     <line x1="88" y1="116" x2="88" y2="396"/>
     <path d="M 88 116 C 88 90, 136 90, 136 114 C 136 126, 126 132, 114 132"/>
     <path d="M 88 396 C 88 422, 136 422, 136 398 C 136 386, 126 380, 114 380"/>
-
-    <!-- Right outer vertical edge & inward-curling volutes -->
     <line x1="424" y1="116" x2="424" y2="396"/>
     <path d="M 424 116 C 424 90, 376 90, 376 114 C 376 126, 386 132, 398 132"/>
     <path d="M 424 396 C 424 422, 376 422, 376 398 C 376 386, 386 380, 398 380"/>
   </g>
-
-  <!-- Symmetrical DNA Double Helix centered in pure negative space -->
   <g>
     <line x1="224.43" y1="180.57" x2="287.57" y2="180.57" stroke="#E2B368" stroke-width="9.5" stroke-linecap="round"/>
     <line x1="217.50" y1="198.86" x2="294.50" y2="198.86" stroke="#E2B368" stroke-width="9.5" stroke-linecap="round"/>

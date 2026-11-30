@@ -5,14 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bibleome: open-source morphological &amp; inductive Bible study engine</title>
 <meta name="description" content="An independent, open-source platform for original-language Bible morphology (Hebrew &amp; Greek), pluggable multi-language translation packs, cross-references, and vendor-neutral OIA inductive study.">
+<link rel="icon" href="/assets/brand/favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="icon" href="/assets/brand/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/brand/logo-navy.png">
+<link rel="apple-touch-icon" href="/assets/brand/logo-dark.png">
 <link rel="canonical" href="https://bibleome.org/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Bibleome: open-source morphological &amp; inductive Bible study engine">
 <meta property="og:description" content="Original-language morphology, pluggable translation packs (USFM/OSIS/TSV/JSON with RTL), SQLite + MySQL dual engine, and open OIA JSON Schema v1.">
 <meta property="og:url" content="https://bibleome.org/">
-<meta property="og:image" content="https://bibleome.org/assets/brand/logo-navy.png">
+<meta property="og:image" content="https://bibleome.org/assets/brand/logo-dark.png">
 <meta name="twitter:card" content="summary">
 <style>
   :root {
@@ -70,7 +72,10 @@
 <main>
   <header class="hero">
     <div class="brand">
-      <img src="/favicon.svg" alt="Bibleome logo" width="48" height="48" style="border-radius:10px;flex:none;">
+      <picture style="flex:none;display:block;line-height:0;">
+        <source srcset="/assets/brand/favicon-dark.svg" media="(prefers-color-scheme: dark)">
+        <img src="/assets/brand/favicon-light.svg" alt="Bibleome logo" width="48" height="48" style="border-radius:10px;display:block;">
+      </picture>
       <h1 class="brand-name">Bibleome</h1>
     </div>
     <div class="badges">
