@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bibleome: open-source morphological &amp; inductive Bible study engine</title>
+<meta name="description" content="An independent, open-source platform for original-language Bible morphology (Hebrew &amp; Greek), pluggable multi-language translation packs, cross-references, and vendor-neutral OIA inductive study.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://bibleome.org/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bibleome: open-source morphological &amp; inductive Bible study engine">
+<meta property="og:description" content="Original-language morphology, pluggable translation packs (USFM/OSIS/TSV/JSON with RTL), SQLite + MySQL dual engine, and open OIA JSON Schema v1.">
+<meta property="og:url" content="https://bibleome.org/">
+<meta name="twitter:card" content="summary">
+<style>
+  :root {
+    --fg:#1d1f21; --muted:#5f6368; --bg:#fbfaf7; --card:#ffffff;
+    --line:#e4e1d9; --accent:#7c4d19; --accent-soft:#f5efe5;
+    --code:#f3f1ec; --ok:#2e6b46;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fg:#e8e6e1; --muted:#a3a09a; --bg:#151515; --card:#1d1d1d;
+      --line:#333333; --accent:#d9a25b; --accent-soft:#292218;
+      --code:#242424; --ok:#69b886;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font:17px/1.62 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width: 780px; margin: 0 auto; padding: 52px 22px 84px; }
+  header.hero { margin-bottom: 24px; }
+  .brand { display:flex; align-items:center; gap:14px; margin-bottom: 14px; }
+  .brand svg { width:46px; height:46px; flex:none; }
+  .brand-name { font-size: 2.3rem; font-weight: 700; letter-spacing: -0.025em; margin:0; line-height:1.1; }
+  .badges { display:flex; flex-wrap:wrap; gap:8px; margin: 10px 0 18px; }
+  .badge { display:inline-block; font-size:.8rem; border:1px solid var(--line); border-radius:99px; padding:2px 11px; color:var(--muted); background:var(--card); }
+  .badge.accent { color:var(--accent); border-color:var(--accent); background:var(--accent-soft); }
+  .tag { color: var(--muted); font-size: 1.15rem; margin: 0 0 24px; }
+  .cta-row { display:flex; flex-wrap:wrap; gap:10px; margin: 18px 0 28px; }
+  .btn { display:inline-block; padding:8px 16px; border-radius:8px; font-size:.95rem; font-weight:500; text-decoration:none; border:1px solid var(--line); color:var(--fg); background:var(--card); }
+  .btn.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  @media (prefers-color-scheme: dark) { .btn.primary { color:#151515; } }
+  .btn:hover { opacity:.9; }
+  h2 { font-size: 1.3rem; margin: 46px 0 12px; letter-spacing:-0.01em; }
+  h3 { font-size: 1.05rem; margin: 24px 0 8px; }
+  pre, code { font-family: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size: .9em; }
+  code { background: var(--code); padding: 1px 5px; border-radius: 4px; }
+  .install { position:relative; background: var(--card); border:1px solid var(--line); border-radius: 10px; padding: 15px 68px 15px 18px; margin: 10px 0 8px; overflow-x:auto; }
+  .install pre { margin:0; white-space: pre; }
+  .install button { position:absolute; top:10px; right:10px; font:inherit; font-size:.8rem; padding:3px 10px; border:1px solid var(--line); background:var(--bg); color:var(--fg); border-radius:6px; cursor:pointer; }
+  .small { color: var(--muted); font-size: .92rem; }
+  ul, ol { padding-left: 1.25em; }
+  li { margin: 5px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: .94rem; margin: 10px 0 14px; }
+  th, td { text-align:left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  a { color: var(--accent); text-underline-offset: 2px; }
+  .diagram-wrap { background: var(--card); border:1px solid var(--line); border-radius: 12px; padding: 18px; margin: 22px 0 10px; overflow-x:auto; }
+  .diagram-wrap svg { display:block; width:100%; height:auto; min-width:560px; }
+  .grid-2 { display:grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; margin: 14px 0; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; }
+  .card h3 { margin-top:0; }
+  .callout { background:var(--accent-soft); border-left:3px solid var(--accent); padding:12px 16px; border-radius:0 8px 8px 0; margin:16px 0; font-size:.95rem; }
+  footer { margin-top: 60px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; }
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div class="brand">
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="4" y="4" width="56" height="56" rx="14" stroke="currentColor" stroke-width="2.5" opacity="0.22"/>
+        <path d="M16 20C22 18 28 19 32 23C36 19 42 18 48 20V44C42 42 36 43 32 47C28 43 22 42 16 44V20Z" stroke="var(--accent)" stroke-width="2.6" stroke-linejoin="round"/>
+        <line x1="32" y1="23" x2="32" y2="47" stroke="var(--accent)" stroke-width="2.2"/>
+        <circle cx="24" cy="29" r="2.2" fill="var(--accent)"/>
+        <circle cx="40" cy="29" r="2.2" fill="var(--accent)"/>
+        <path d="M24 29C27 33 37 33 40 29" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M24 37C27 33 37 33 40 37" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/>
+      </svg>
+      <h1 class="brand-name">Bibleome</h1>
+    </div>
+    <div class="badges">
+      <span class="badge accent">v0.1.0</span>
+      <span class="badge">Apache-2.0</span>
+      <span class="badge">SQLite &amp; MySQL</span>
+      <span class="badge">Zero AI Lock-in</span>
+    </div>
+    <p class="tag">An open-source, self-hostable Bible research platform for Hebrew &amp; Greek morphology, pluggable multi-language translations, cross-references, and vendor-neutral OIA inductive study.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="https://github.com/bibleome/bibleome">GitHub Repository</a>
+      <a class="btn" href="https://pypi.org/project/bibleome/">PyPI Package</a>
+      <a class="btn" href="https://bibleome.com/">Live Demo (bibleome.com)</a>
+      <a class="btn" href="/schemas/oia-v1.schema.json">OIA Schema v1</a>
+    </div>
+  </header>
+
+  <h2>Quickstart</h2>
+  <p class="small">Install from PyPI, seed the Public Domain / CC-BY starter database into SQLite, and open the built-in multi-language web reader on <code>http://localhost:8080</code>:</p>
+  <div class="install"><pre id="cmd-pip">pip install bibleome
+bibleome init
+bibleome serve</pre><button onclick="copyCmd('cmd-pip', this)">copy</button></div>
+
+  <p class="small">Prefer Docker Compose?</p>
+  <div class="install"><pre id="cmd-docker">git clone https://github.com/bibleome/bibleome.git
+cd bibleome
+docker compose up -d</pre><button onclick="copyCmd('cmd-docker', this)">copy</button></div>
+
+  <p class="small">Verify your installation, installed translation packs, vector index status, and OIA coverage:</p>
+  <div class="install"><pre id="cmd-doc">bibleome doctor</pre><button onclick="copyCmd('cmd-doc', this)">copy</button></div>
+
+  <h2>Architecture</h2>
+  <p>Bibleome Core is a standalone, database-backed scripture and morphology engine. It has <strong>no mandatory dependency on any LLM or agent framework</strong>. Optional semantic search and external AI workflows connect cleanly over standard HTTP + JSON Schema.</p>
+
+  <div class="diagram-wrap" role="img" aria-label="Architecture diagram separating Bibleome Core from optional external AI integrations such as lamellar-pack-bibleome">
+    <svg viewBox="0 0 740 270" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <style>
+          .box { fill: var(--bg); stroke: var(--line); stroke-width: 1.5; rx: 10; }
+          .box-accent { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.6; rx: 10; }
+          .t-head { font: 600 13px system-ui,sans-serif; fill: var(--fg); }
+          .t-sub { font: 11.5px system-ui,sans-serif; fill: var(--muted); }
+          .t-mono { font: 11px ui-monospace,monospace; fill: var(--accent); }
+          .arrow { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+        </style>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--muted)"/>
+        </marker>
+      </defs>
+
+      <!-- Left: Bibleome Core -->
+      <rect x="12" y="14" width="445" height="242" class="box-accent"/>
+      <text x="28" y="38" class="t-head">Bibleome Core (github.com/bibleome/bibleome)</text>
+      <text x="28" y="54" class="t-sub">Independent &middot; Self-hostable &middot; Apache-2.0 &middot; SQLite / MySQL</text>
+
+      <rect x="28" y="70" width="200" height="74" class="box"/>
+      <text x="40" y="92" class="t-head">Scripture &amp; Morphology</text>
+      <text x="40" y="110" class="t-sub">WLC (MorphHB) &middot; OpenGNT</text>
+      <text x="40" y="126" class="t-sub">Strong's Lexicon &middot; TSK Cross-Refs</text>
+
+      <rect x="242" y="70" width="200" height="74" class="box"/>
+      <text x="254" y="92" class="t-head">Translation Packs v1</text>
+      <text x="254" y="110" class="t-sub">USFM &middot; OSIS &middot; TSV &middot; JSON</text>
+      <text x="254" y="126" class="t-sub">LTR &amp; RTL (ar/he/syr) &middot; BYO Bible</text>
+
+      <rect x="28" y="158" width="200" height="82" class="box"/>
+      <text x="40" y="180" class="t-head">Unified Web SPA</text>
+      <text x="40" y="198" class="t-sub">en / zh-HK / ja / ar (RTL)</text>
+      <text x="40" y="214" class="t-sub">Graceful degradation (no AI needed)</text>
+      <text x="40" y="229" class="t-mono">GET /api/*</text>
+
+      <rect x="242" y="158" width="200" height="82" class="box"/>
+      <text x="254" y="180" class="t-head">Optional Plugins</text>
+      <text x="254" y="198" class="t-sub">Semantic Vector Index (.npy)</text>
+      <text x="254" y="214" class="t-sub">OIA Import &amp; Validation API</text>
+      <text x="254" y="229" class="t-mono">POST /api/oia/import</text>
+
+      <!-- Arrows -->
+      <line x1="457" y1="106" x2="508" y2="106" class="arrow" marker-end="url(#arr)" marker-start="url(#arr)"/>
+      <line x1="457" y1="196" x2="508" y2="196" class="arrow" marker-end="url(#arr)" marker-start="url(#arr)"/>
+
+      <!-- Right: External AI Ecosystem -->
+      <rect x="514" y="56" width="214" height="92" class="box"/>
+      <text x="528" y="80" class="t-head">Any AI / Research Tool</text>
+      <text x="528" y="98" class="t-sub">Claude, GPT, Gemini, Ollama,</text>
+      <text x="528" y="114" class="t-sub">or human scholars writing JSON</text>
+      <text x="528" y="132" class="t-mono">oia-v1.schema.json</text>
+
+      <rect x="514" y="162" width="214" height="94" class="box"/>
+      <text x="528" y="186" class="t-head">lamellar-pack-bibleome</text>
+      <text x="528" y="204" class="t-sub">Optional offline OIA generator</text>
+      <text x="528" y="220" class="t-sub">5-gate deterministic verifier</text>
+      <text x="528" y="236" class="t-mono">github.com/lamellar26</text>
+    </svg>
+  </div>
+
+  <h2>What's Inside</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Dual Storage Engine</h3>
+      <p class="small">Zero-config <strong>SQLite</strong> out of the box for laptops and Raspberry Pis; switch to <strong>MySQL / MariaDB</strong> via <code>BIBLEOME_DB_URL</code> for multi-user deployments.</p>
+    </div>
+    <div class="card">
+      <h3>Language-Neutral Schema</h3>
+      <p class="small">Normalized tables for book names, term glosses, word alignments, and term collisions keyed by BCP-47 locale — zero hardcoded language columns.</p>
+    </div>
+    <div class="card">
+      <h3>Graceful Degradation</h3>
+      <p class="small">Works completely offline without embeddings or AI notes. Vector search and OIA commentary tabs activate automatically as soon as data is loaded.</p>
+    </div>
+    <div class="card">
+      <h3>Clean Copyright Firewall</h3>
+      <p class="small">Bundles only Public Domain &amp; CC-BY datasets (WEB, CUV 1919, MorphHB, OpenGNT, Strong's, OpenBible TSK). Bring your own licensed translations via packs.</p>
+    </div>
+  </div>
+
+  <h2>Pluggable Translation Packs</h2>
+  <p>Import any translation in seconds — including right-to-left (RTL) scripts like Arabic, Hebrew, or Syriac — without modifying the codebase:</p>
+  <div class="install"><pre id="cmd-pack">bibleome import-pack ./my-usfm-pack
+bibleome import-pack ./my-arabic-rtl-pack
+bibleome doctor</pre><button onclick="copyCmd('cmd-pack', this)">copy</button></div>
+
+  <table>
+    <tr><th>Format</th><th>Extension</th><th>Use Case</th></tr>
+    <tr><td><strong>USFM</strong></td><td><code>.usfm</code>, <code>.sfm</code></td><td>Standard Bible society &amp; eBible.org source files (auto-strips footnotes &amp; cross-ref markers)</td></tr>
+    <tr><td><strong>OSIS XML</strong></td><td><code>.osis</code>, <code>.xml</code></td><td>Scholarly XML editions with canonical <code>osisID</code> verse identifiers</td></tr>
+    <tr><td><strong>TSV</strong></td><td><code>.tsv</code></td><td>Simple 4-column tabular imports (<code>book\tchapter\tverse\ttext</code>)</td></tr>
+    <tr><td><strong>JSON</strong></td><td><code>.json</code></td><td>Custom pipelines &amp; structured pack manifests with license attribution</td></tr>
+  </table>
+
+  <h2>Public OIA JSON Schema v1</h2>
+  <p>Bibleome defines a vendor-neutral inductive study format (<a href="/schemas/oia-v1.schema.json"><code>oia-v1.schema.json</code></a>) for <strong>Observation &rarr; Interpretation &rarr; Application</strong> notes. Every observation, thesis, tension, and application must ground itself in explicit <code>{b, c, v}</code> verse references and surface multiple scholarly traditions rather than imposing a single dogmatic reading.</p>
+  <div class="install"><pre id="cmd-oia">curl -X POST http://localhost:8080/api/oia/import \
+  -H "Content-Type: application/json" \
+  -d @romans-8-oia.json</pre><button onclick="copyCmd('cmd-oia', this)">copy</button></div>
+
+  <h2>Optional AI Ecosystem</h2>
+  <div class="callout">
+    <strong>No vendor lock-in:</strong> You can write OIA notes by hand, generate them with any cloud or local LLM, or pair Bibleome with our separate open-source <a href="https://lamellar.org/">Lamellar</a> plate.
+  </div>
+  <ul>
+    <li><a href="https://github.com/lamellar26/lamellar-pack-bibleome"><strong>lamellar-pack-bibleome</strong></a> — An optional vertical plate for <a href="https://lamellar.org/">Lamellar</a> that runs small local models (Ollama) through a 5-gate deterministic OIA checker (JSON schema, verse-ref allowlist, glossary script lock, anti-hallucination citation check, and genre lenses) with anti-peek SQLite caching and multi-machine <code>duet</code> ensemble verification.</li>
+  </ul>
+
+  <h2>Source &amp; License</h2>
+  <p>
+    Core engine: <a href="https://github.com/bibleome/bibleome">github.com/bibleome/bibleome</a> &middot;
+    Website: <a href="https://github.com/bibleome/bibleome.org">github.com/bibleome/bibleome.org</a> &middot;
+    Lamellar OIA plate: <a href="https://github.com/lamellar26/lamellar-pack-bibleome">github.com/lamellar26/lamellar-pack-bibleome</a>.
+  </p>
+  <p class="small">Released under the Apache License 2.0. Bundled seed data is strictly Public Domain or CC-BY/CC-BY-SA; see <code>COPYRIGHT_AUDIT.md</code> and <code>NOTICE</code> in the core repository for full dataset attribution.</p>
+
+  <footer>
+    <span>Bibleome &middot; Apache-2.0</span>
+    <span><a href="https://bibleome.com/">Live Demo</a> &middot; <a href="https://github.com/bibleome">GitHub Org</a> &middot; <a href="/schemas/oia-v1.schema.json">OIA Schema</a></span>
+  </footer>
+</main>
+<script>
+function copyCmd(id, btn) {
+  const txt = document.getElementById(id).textContent;
+  navigator.clipboard.writeText(txt).then(() => {
+    const prev = btn.textContent;
+    btn.textContent = 'copied';
+    setTimeout(() => { btn.textContent = prev; }, 1600);
+  });
+}
+</script>
+</body>
+</html>

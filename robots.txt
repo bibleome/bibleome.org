@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bibleome.org/sitemap.xml
