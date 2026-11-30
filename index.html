@@ -80,14 +80,15 @@
       <h1 class="brand-name">Bibleome</h1>
     </div>
     <div class="badges">
-      <span class="badge accent">v0.1.0</span>
-      <span class="badge">Apache-2.0</span>
+      <span class="badge accent">v0.3.0</span>
+      <span class="badge">Apache-2.0 &amp; CC BY 4.0</span>
       <span class="badge">SQLite &amp; MySQL</span>
       <span class="badge">Zero AI Lock-in</span>
     </div>
     <p class="tag">An open-source, self-hostable Bible research platform for Hebrew &amp; Greek morphology, pluggable multi-language translations, cross-references, and vendor-neutral OIA inductive study.</p>
     <div class="cta-row">
       <a class="btn primary" href="https://github.com/bibleome/bibleome">GitHub Repository</a>
+      <a class="btn" href="https://github.com/bibleome/bibleome-data/releases">Open Data Releases</a>
       <a class="btn" href="https://pypi.org/project/bibleome/">PyPI Package</a>
       <a class="btn" href="https://bibleome.com/">Live Demo (bibleome.com)</a>
       <a class="btn" href="/schemas/oia-v1.schema.json">OIA Schema v1</a>
@@ -95,18 +96,56 @@
   </header>
 
   <h2>Quickstart</h2>
-  <p class="small">Install from PyPI, seed the Public Domain / CC-BY starter database into SQLite, and open the built-in multi-language web reader on <code>http://localhost:8080</code>:</p>
+  <p class="small">Install from PyPI, initialize either the bundled 5-chapter starter seed (<code>bibleome init</code>) or the full 66-book open database (<code>bibleome init --full</code>), and launch the built-in multi-language web reader on <code>http://localhost:8080</code>:</p>
   <div class="install"><pre id="cmd-pip">pip install bibleome
-bibleome init
+bibleome init --full
 bibleome serve</pre><button onclick="copyCmd('cmd-pip', this)">copy</button></div>
+
+  <p class="small">Expand with 9 extra Public Domain translations (KJV, ASV, YLT, LXX, etc.) and verified OIA study snapshots:</p>
+  <div class="install"><pre id="cmd-data">bibleome pack download extra
+bibleome oia import-jsonl https://github.com/bibleome/bibleome-data/releases/latest/download/bibleome-oia-zh.jsonl.gz
+bibleome doctor</pre><button onclick="copyCmd('cmd-data', this)">copy</button></div>
 
   <p class="small">Prefer Docker Compose?</p>
   <div class="install"><pre id="cmd-docker">git clone https://github.com/bibleome/bibleome.git
 cd bibleome
 docker compose up -d</pre><button onclick="copyCmd('cmd-docker', this)">copy</button></div>
 
-  <p class="small">Verify your installation, installed translation packs, vector index status, and OIA coverage:</p>
-  <div class="install"><pre id="cmd-doc">bibleome doctor</pre><button onclick="copyCmd('cmd-doc', this)">copy</button></div>
+  <h2 id="open-data">Open Data (<code>bibleome-data</code>)</h2>
+  <p>Code and data are cleanly decoupled. Versioned, SHA-256 verified datasets are published as immutable <a href="https://github.com/bibleome/bibleome-data/releases/tag/data-v2026.12">GitHub Release Assets</a> (<code>data-v2026.12</code>) with zero commercial copyrighted texts and zero operational telemetry — see <a href="https://github.com/bibleome/bibleome-data/blob/main/DATASHEET.md"><code>DATASHEET.md</code></a> and <a href="https://github.com/bibleome/bibleome-data/blob/main/NOTICE"><code>NOTICE</code></a>.</p>
+
+  <table>
+    <tr><th>Package</th><th>Size</th><th>Contents</th><th>License</th></tr>
+    <tr>
+      <td><a href="https://github.com/bibleome/bibleome-data/releases/download/data-v2026.12/bibleome-core-full.sqlite.gz"><code>bibleome-core-full.sqlite.gz</code></a></td>
+      <td>28.9 MB</td>
+      <td>All 66 books, 4 core texts (<code>web</code>, <code>cut</code>, <code>wlc</code>, <code>sblgnt</code>), 445k words, 14k lexicon, 345k cross-refs, 5,883 passages, 31k verse metrics, 79k allusions, 84k signals, 60 chiasms</td>
+      <td>PD / CC BY 4.0 / CC BY-SA 4.0 (OpenGNT)</td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/bibleome/bibleome-data/releases/download/data-v2026.12/bibleome-anchors.sqlite.gz"><code>bibleome-anchors.sqlite.gz</code></a></td>
+      <td>28.3 MB</td>
+      <td>1.22M semantic <code>verse_anchors</code> + 212k token-level <code>word_alignments</code></td>
+      <td>CC BY 4.0</td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/bibleome/bibleome-data/releases/download/data-v2026.12/bibleome-translations-extra.pack.gz"><code>bibleome-translations-extra.pack.gz</code></a></td>
+      <td>11.1 MB</td>
+      <td>9 extra Public Domain translations (<code>kjv</code>, <code>asv</code>, <code>ylt</code>, <code>darby</code>, <code>bbe</code>, <code>webster</code>, <code>cus</code>, <code>chiunl</code>, <code>lxx</code> — 272k verses)</td>
+      <td>Public Domain</td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/bibleome/bibleome-data/releases/download/data-v2026.12/bibleome-oia-zh.jsonl.gz"><code>bibleome-oia-zh.jsonl.gz</code></a></td>
+      <td>0.23 MB</td>
+      <td>Citation-verified OIA Schema v1 study snapshots (<code>zh-HK</code>, rolling release)</td>
+      <td>CC BY 4.0</td>
+    </tr>
+  </table>
+  <p class="small">Checksums: <a href="https://github.com/bibleome/bibleome-data/releases/download/data-v2026.12/SHA256SUMS"><code>SHA256SUMS</code></a> &middot; Machine-readable pointer: <a href="https://raw.githubusercontent.com/bibleome/bibleome-data/main/manifest.json"><code>manifest.json</code></a>.</p>
+
+  <div class="callout">
+    <strong>Need lightweight API lookups instead of bulk downloads?</strong> The hosted read-only OpenAPI specification at <a href="https://bibleome.com/api/openapi.json"><code>bibleome.com/api/openapi.json</code></a> provides 27 free, zero-key endpoints (rate-limited) for quick scripture, lexicon, and passage queries.
+  </div>
 
   <h2>Architecture</h2>
   <p>Bibleome Core is a standalone, database-backed scripture and morphology engine. It has <strong>no mandatory dependency on any LLM or agent framework</strong>. Optional semantic search and external AI workflows connect cleanly over standard HTTP + JSON Schema.</p>
@@ -224,6 +263,7 @@ bibleome doctor</pre><button onclick="copyCmd('cmd-pack', this)">copy</button></
   <h2>Source &amp; License</h2>
   <p>
     Core engine: <a href="https://github.com/bibleome/bibleome">github.com/bibleome/bibleome</a> &middot;
+    Open Data: <a href="https://github.com/bibleome/bibleome-data">github.com/bibleome/bibleome-data</a> &middot;
     Website: <a href="https://github.com/bibleome/bibleome.org">github.com/bibleome/bibleome.org</a> &middot;
     Lamellar OIA plate: <a href="https://github.com/lamellar26/lamellar-pack-bibleome">github.com/lamellar26/lamellar-pack-bibleome</a>.
   </p>
