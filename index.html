@@ -79,7 +79,7 @@
       <h1 class="brand-name">Bibleome</h1>
     </div>
     <div class="badges">
-      <span class="badge accent">v0.3.0</span>
+      <span class="badge accent">v0.4.0</span>
       <span class="badge">Apache-2.0 &amp; CC BY 4.0</span>
       <span class="badge">SQLite &amp; MySQL</span>
       <span class="badge">Zero AI Lock-in</span>
@@ -136,12 +136,12 @@ docker compose up -d</pre><button onclick="copyCmd('cmd-docker', this)">copy</bu
     </tr>
     <tr>
       <td><a href="https://github.com/bibleome/bibleome-data/releases/download/data-v2026.12/bibleome-oia-zh.jsonl.gz"><code>bibleome-oia-zh.jsonl.gz</code></a></td>
-      <td>0.23 MB</td>
-      <td>Citation-verified OIA Schema v1 study snapshots (<code>zh-HK</code>, rolling release)</td>
+      <td>2.58 MB</td>
+      <td>996 citation-verified OIA Schema v1 study snapshots (<code>zh-HK</code>, including <code>insight</code> &amp; curated <code>hashtags</code>, rolling release)</td>
       <td>CC BY 4.0</td>
     </tr>
   </table>
-  <p class="small">Checksums: <a href="https://github.com/bibleome/bibleome-data/releases/download/data-v2026.12/SHA256SUMS"><code>SHA256SUMS</code></a> &middot; Machine-readable pointer: <a href="https://raw.githubusercontent.com/bibleome/bibleome-data/main/manifest.json"><code>manifest.json</code></a> &middot; Apache Parquet mirror for ML/NLP: <a href="https://huggingface.co/datasets/bibleome/bibleome-open-data"><code>huggingface.co/datasets/bibleome/bibleome-open-data</code></a>.</p>
+  <p class="small">Checksums: <a href="https://github.com/bibleome/bibleome-data/releases/download/data-v2026.12/SHA256SUMS"><code>SHA256SUMS</code></a> &middot; Machine-readable pointer: <a href="https://raw.githubusercontent.com/bibleome/bibleome-data/main/manifest.json"><code>manifest.json</code></a> &middot; Apache Parquet mirror for ML/NLP (5 tables: 365k scripture, 445k morphology, 345k cross-refs, 84k signals, 996 OIA): <a href="https://huggingface.co/datasets/bibleome/bibleome-open-data"><code>huggingface.co/datasets/bibleome/bibleome-open-data</code></a>.</p>
 
   <div class="callout">
     <strong>Need lightweight API lookups instead of bulk downloads?</strong> The hosted read-only OpenAPI specification at <a href="https://bibleome.com/api/openapi.json"><code>bibleome.com/api/openapi.json</code></a> provides 27 free, zero-key endpoints (rate-limited) for quick scripture, lexicon, and passage queries.
@@ -247,17 +247,18 @@ bibleome doctor</pre><button onclick="copyCmd('cmd-pack', this)">copy</button></
   </table>
 
   <h2>Public OIA JSON Schema v1</h2>
-  <p>Bibleome defines a vendor-neutral inductive study format (<a href="/schemas/oia-v1.schema.json"><code>oia-v1.schema.json</code></a>) for <strong>Observation &rarr; Interpretation &rarr; Application</strong> notes. Every observation, thesis, tension, and application must ground itself in explicit <code>{b, c, v}</code> verse references and surface multiple scholarly traditions rather than imposing a single dogmatic reading.</p>
+  <p>Bibleome defines a vendor-neutral inductive study format (<a href="/schemas/oia-v1.schema.json"><code>oia-v1.schema.json</code></a>) for <strong>Observation &rarr; Interpretation &rarr; Application</strong> notes, with optional text-grounded <code>insight</code> summaries and curated <code>hashtags</code> (queryable via <code>GET /api/oia/hashtags</code>). Every observation, thesis, tension, and application must ground itself in explicit <code>{b, c, v}</code> verse references and surface multiple scholarly traditions rather than imposing a single dogmatic reading.</p>
   <div class="install"><pre id="cmd-oia">curl -X POST http://localhost:8080/api/oia/import \
   -H "Content-Type: application/json" \
-  -d @romans-8-oia.json</pre><button onclick="copyCmd('cmd-oia', this)">copy</button></div>
+  -d @romans-8-oia.json
+curl "http://localhost:8080/api/oia/hashtags?lang=zh-HK"</pre><button onclick="copyCmd('cmd-oia', this)">copy</button></div>
 
   <h2>Optional AI Ecosystem</h2>
   <div class="callout">
     <strong>No vendor lock-in:</strong> You can write OIA notes by hand, generate them with any cloud or local LLM, or pair Bibleome with our separate open-source <a href="https://lamellar.org/">Lamellar</a> plate.
   </div>
   <ul>
-    <li><a href="https://github.com/lamellar26/lamellar-pack-bibleome"><strong>lamellar-pack-bibleome</strong></a> — An optional vertical plate for <a href="https://lamellar.org/">Lamellar</a> that runs small local models (Ollama) through a 5-gate deterministic OIA checker (JSON schema, verse-ref allowlist, glossary script lock, anti-hallucination citation check, and genre lenses) with anti-peek SQLite caching and multi-machine <code>duet</code> ensemble verification.</li>
+    <li><a href="https://github.com/lamellar26/lamellar-pack-bibleome"><strong>lamellar-pack-bibleome</strong></a> (<code>v0.4.1</code>, <a href="https://pypi.org/project/lamellar-pack-bibleome/">PyPI</a>, <a href="https://lamellar.org/bibleome/">docs</a>) — An optional vertical plate for <a href="https://lamellar.org/">Lamellar</a> that runs small local models (Ollama) through a 5-gate deterministic OIA checker (JSON schema, verse-ref allowlist, glossary script lock, anti-hallucination citation check, and genre lenses) with anti-peek SQLite caching, 7-bucket emotional calibration, and pluggable two-machine <a href="https://lamellar.org/duet/"><code>duet</code></a> ensemble arbitration.</li>
   </ul>
 
   <h2>Source &amp; License</h2>
