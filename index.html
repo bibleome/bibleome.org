@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bibleome: open-source morphological &amp; inductive Bible study engine</title>
-<meta name="description" content="An independent, open-source platform for original-language Bible morphology (Hebrew &amp; Greek), pluggable multi-language translation packs, cross-references, and vendor-neutral OIA inductive study.">
+<title>Bibleome: Open-Source Scripture Truth Kernel, MCP v2.0 &amp; Morphological Bible Engine</title>
+<meta name="description" content="Independent, open-source Bible research platform &amp; Scripture Truth Kernel: Remote MCP v2.0 (7 key-free tools), &lt;5ms 0-GPU biblical linter, Bibleome-Bench v1.0, Hebrew/Greek morphology, 465 1st-century cultural realia, and vendor-neutral OIA inductive study.">
 <link rel="icon" href="/assets/brand/favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
 <link rel="icon" href="/assets/brand/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/brand/logo-dark.png">
 <link rel="canonical" href="https://bibleome.org/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Bibleome: open-source morphological &amp; inductive Bible study engine">
-<meta property="og:description" content="Original-language morphology, pluggable translation packs (USFM/OSIS/TSV/JSON with RTL), SQLite + MySQL dual engine, and open OIA JSON Schema v1.">
+<meta property="og:title" content="Bibleome: Open-Source Scripture Truth Kernel, MCP v2.0 &amp; Morphological Bible Engine">
+<meta property="og:description" content="Remote MCP v2.0 (7 key-free tools), &lt;5ms 0-GPU Truth Compiler, 100-Q Bibleome-Bench v1.0, Hebrew &amp; Greek morphology, 465 1st-c cultural codes, Global Cultural Lenses, and open OIA JSON Schema v1.">
 <meta property="og:url" content="https://bibleome.org/">
 <meta property="og:image" content="https://bibleome.org/assets/brand/logo-dark.png">
 <meta name="twitter:card" content="summary">
@@ -55,10 +55,12 @@
   .small { color: var(--muted); font-size: .92rem; }
   ul, ol { padding-left: 1.25em; }
   li { margin: 5px 0; }
-  table { border-collapse: collapse; width: 100%; font-size: .94rem; margin: 10px 0 14px; }
+  table { border-collapse: collapse; width: 100%; font-size: .92rem; margin: 10px 0 14px; }
+  .table-wrap { overflow-x: auto; max-width: 100%; margin: 10px 0 14px; }
+  .table-wrap table { margin: 0; }
   th, td { text-align:left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
   th { color: var(--muted); font-weight: 600; }
-  a { color: var(--accent); text-underline-offset: 2px; }
+  a { color: var(--accent); text-underline-offset: 2px; overflow-wrap: anywhere; }
   .diagram-wrap { background: var(--card); border:1px solid var(--line); border-radius: 12px; padding: 18px; margin: 22px 0 10px; overflow-x:auto; }
   .diagram-wrap svg { display:block; width:100%; height:auto; min-width:560px; }
   .grid-2 { display:grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; margin: 14px 0; }
@@ -79,23 +81,56 @@
       <h1 class="brand-name">Bibleome</h1>
     </div>
     <div class="badges">
-      <span class="badge accent">v0.4.3</span>
-      <span class="badge">Apache-2.0 &amp; CC BY 4.0</span>
-      <span class="badge">SQLite &amp; MySQL</span>
+      <span class="badge accent">v0.4.4 · MCP v2.0</span>
+      <span class="badge">7 Key-Free MCP Tools</span>
+      <span class="badge">Bibleome-Bench v1.0</span>
+      <span class="badge">Apache-2.0 / AGPL-3.0 / CC BY 4.0</span>
       <span class="badge">Zero AI Lock-in</span>
     </div>
-    <p class="tag">An open-source, self-hostable Bible research platform for Hebrew &amp; Greek morphology, pluggable multi-language translations, cross-references, and vendor-neutral OIA inductive study.</p>
+    <p class="tag">An open-source, self-hostable Bible research platform &amp; <strong>Scripture Truth Kernel</strong> for AI Agents: Remote MCP v2.0, <code>&lt;5ms</code> 0-GPU biblical linting, Hebrew &amp; Greek morphology, 465 dated 1st-century cultural codes, Global Cultural Lenses, and vendor-neutral OIA inductive study.</p>
     <div class="cta-row">
-      <a class="btn primary" href="https://github.com/bibleome/bibleome">GitHub Repository</a>
+      <a class="btn primary" href="https://bibleome.com/docs/mcp.html">MCP v2.0 (Key-Free)</a>
+      <a class="btn primary" href="https://bibleome.com/bench/">Bibleome-Bench v1.0</a>
+      <a class="btn" href="https://github.com/bibleome/bibleome-mcp">GitHub (bibleome-mcp)</a>
+      <a class="btn" href="https://github.com/bibleome/bibleome">GitHub Core</a>
+      <a class="btn" href="https://github.com/bibleome/bibleome-web">Full Web (bibleome-web)</a>
       <a class="btn" href="https://github.com/bibleome/bibleome-data/releases">Open Data Releases</a>
       <a class="btn" href="https://huggingface.co/datasets/bibleome/bibleome-open-data">HuggingFace Datasets</a>
       <a class="btn" href="https://pypi.org/project/bibleome/">PyPI Package</a>
-      <a class="btn" href="https://bibleome.com/">Live Demo (bibleome.com)</a>
+      <a class="btn" href="https://bibleome.com/">Live Site (bibleome.com)</a>
       <a class="btn" href="/schemas/oia-v1.schema.json">OIA Schema v1</a>
     </div>
   </header>
 
-  <h2>Quickstart</h2>
+  <h2 id="mcp">Bibleome Kernel &amp; Remote MCP v2.0 (For AI Agents)</h2>
+  <p>Connect Claude, Cursor, Gemini CLI, OpenAI Agents SDK, or LangGraph directly to Bibleome's hosted <strong>Scripture Truth Kernel</strong> in 10 seconds — <strong>zero API key required</strong> for all 7 read, canonical/Strong's grounding, Global Cultural Lens, and <code>&lt;5ms</code> 0-GPU biblical linting tools (10 consolidated tools, ~1,546 schema tokens):</p>
+  <div class="install"><pre id="cmd-mcp">{
+  "mcpServers": {
+    "bibleome": {
+      "url": "https://bibleome.com/api/mcp"
+    }
+  }
+}</pre><button onclick="copyCmd('cmd-mcp', this)">copy</button></div>
+  <p class="small">
+    Starter Kit &amp; Registry Manifests: <a href="https://github.com/bibleome/bibleome-mcp"><code>github.com/bibleome/bibleome-mcp</code></a> &middot;
+    Auto-Discovery: <a href="https://bibleome.com/.well-known/mcp.json"><code>/.well-known/mcp.json</code></a> &middot;
+    Setup Docs: <a href="https://bibleome.com/docs/mcp.html"><code>/docs/mcp.html</code></a> (<a href="https://zh.bibleome.com/docs/mcp.html">繁體中文</a>) &middot;
+    Zero-PII Gap Telemetry: <a href="https://bibleome.com/api/v1/kernel/telemetry-summary"><code>/api/v1/kernel/telemetry-summary</code></a>
+  </p>
+
+  <h3 id="bench">Bibleome-Bench v1.0 (100-Q Open Adversarial Benchmark)</h3>
+  <p class="small">Deterministic 0-GPU evaluation across 5 dimensions (off-by-1 canonical bounds, exact Hebrew/Greek Strong's codes, 1st-c/ANE anachronism, proof-texting, and anti-syncretism). Grounding a local open-weights 26B model (<strong>Gemma 4</strong>) with Bibleome MCP v2.0 cuts hard hallucinations by <strong>80%</strong> and outperforms naked cloud frontier models:</p>
+  <div class="table-wrap">
+  <table>
+    <tr><th>Model Family</th><th>Naked</th><th>+ Bibleome Kernel</th><th>Hard Traps (Naked &rarr; Kernel)</th><th>D1 Canon Bounds</th><th>D2 Exact Strong's</th></tr>
+    <tr><td><strong>DeepSeek-V3</strong> (<code>deepseek-chat</code>)</td><td>92.9</td><td><strong>96.5</strong> (+3.6)</td><td>8 &rarr; <strong>3</strong> (-62.5%)</td><td>86.0 &rarr; <strong>100.0</strong></td><td>88.8 &rarr; <strong>98.5</strong></td></tr>
+    <tr><td><strong>Gemini 2.5 Flash</strong></td><td>93.0</td><td><strong>94.8</strong> (+1.8)</td><td>5 &rarr; <strong>3</strong> (-40.0%)</td><td>89.8 &rarr; <strong>91.2</strong></td><td>91.8 &rarr; <strong>94.2</strong></td></tr>
+    <tr><td><strong>Gemma 4 26B-A4B</strong> (Local MoE)</td><td>81.9</td><td><strong>93.5</strong> (+11.6)</td><td>10 &rarr; <strong>2</strong> (<strong>-80.0%</strong>)</td><td>65.5 &rarr; <strong>92.5</strong></td><td>74.2 &rarr; <strong>95.5</strong></td></tr>
+  </table>
+  </div>
+  <p class="small">Live interactive leaderboard: <a href="https://bibleome.com/bench/"><code>bibleome.com/bench/</code></a> (<a href="https://zh.bibleome.com/bench/">繁體中文</a>) &middot; Open CC BY 4.0 JSONL dataset: <a href="https://bibleome.com/bench/bibleome_bench_v1.jsonl"><code>bibleome_bench_v1.jsonl</code></a> &middot; Empirical Global Cultural Lenses (66 Book Primers + 465 1st-c/ANE realia + OpenAlex/D-PLACE/WVS): <a href="https://bibleome.com/culture/"><code>bibleome.com/culture/</code></a>.</p>
+
+  <h2>Quickstart (Self-Hosting Core Engine)</h2>
   <p class="small">Install from PyPI, initialize either the bundled 5-chapter starter seed (<code>bibleome init</code>) or the full 66-book open database (<code>bibleome init --full</code>), and launch the built-in multi-language web reader on <code>http://localhost:8080</code>:</p>
   <div class="install"><pre id="cmd-pip">pip install bibleome
 bibleome init --full
@@ -114,6 +149,7 @@ docker compose up -d</pre><button onclick="copyCmd('cmd-docker', this)">copy</bu
   <h2 id="open-data">Open Data (<code>bibleome-data</code>)</h2>
   <p>Code and data are cleanly decoupled. Versioned, SHA-256 verified datasets are published as immutable <a href="https://github.com/bibleome/bibleome-data/releases/tag/data-v2026.12">GitHub Release Assets</a> (<code>data-v2026.12</code>) with zero commercial copyrighted texts and zero operational telemetry — see <a href="https://github.com/bibleome/bibleome-data/blob/main/DATASHEET.md"><code>DATASHEET.md</code></a> and <a href="https://github.com/bibleome/bibleome-data/blob/main/NOTICE"><code>NOTICE</code></a>.</p>
 
+  <div class="table-wrap">
   <table>
     <tr><th>Package</th><th>Size</th><th>Contents</th><th>License</th></tr>
     <tr>
@@ -141,10 +177,11 @@ docker compose up -d</pre><button onclick="copyCmd('cmd-docker', this)">copy</bu
       <td>CC BY 4.0</td>
     </tr>
   </table>
+  </div>
   <p class="small">Checksums: <a href="https://github.com/bibleome/bibleome-data/releases/download/data-v2026.12/SHA256SUMS"><code>SHA256SUMS</code></a> &middot; Machine-readable pointer: <a href="https://raw.githubusercontent.com/bibleome/bibleome-data/main/manifest.json"><code>manifest.json</code></a> &middot; Apache Parquet mirror for ML/NLP (5 tables: 365k scripture, 445k morphology, 345k cross-refs, 84k signals, 1,305 OIA): <a href="https://huggingface.co/datasets/bibleome/bibleome-open-data"><code>huggingface.co/datasets/bibleome/bibleome-open-data</code></a>.</p>
 
   <div class="callout">
-    <strong>Need lightweight API lookups instead of bulk downloads?</strong> The hosted read-only OpenAPI specification at <a href="https://bibleome.com/api/openapi.json"><code>bibleome.com/api/openapi.json</code></a> provides 27 free, zero-key endpoints (rate-limited) for quick scripture, lexicon, and passage queries.
+    <strong>Need lightweight API or MCP lookups instead of bulk downloads?</strong> Connect via Remote MCP v2.0 at <a href="https://bibleome.com/api/mcp"><code>bibleome.com/api/mcp</code></a> (10 tools, 7 key-free) or use the slimmed read-only OpenAPI spec at <a href="https://bibleome.com/api/openapi.json"><code>bibleome.com/api/openapi.json</code></a> — streamlined from 91 to <strong>12 flagship endpoints</strong> including <code>/api/v1/passage/{ref}/bundle</code>, <code>/api/v1/search</code>, <code>/api/v1/world/{target}</code>, and <code>POST /api/v1/kernel/lint</code>.
   </div>
 
   <h2>Architecture</h2>
@@ -238,6 +275,7 @@ docker compose up -d</pre><button onclick="copyCmd('cmd-docker', this)">copy</bu
 bibleome import-pack ./my-arabic-rtl-pack
 bibleome doctor</pre><button onclick="copyCmd('cmd-pack', this)">copy</button></div>
 
+  <div class="table-wrap">
   <table>
     <tr><th>Format</th><th>Extension</th><th>Use Case</th></tr>
     <tr><td><strong>USFM</strong></td><td><code>.usfm</code>, <code>.sfm</code></td><td>Standard Bible society &amp; eBible.org source files (auto-strips footnotes &amp; cross-ref markers)</td></tr>
@@ -245,6 +283,7 @@ bibleome doctor</pre><button onclick="copyCmd('cmd-pack', this)">copy</button></
     <tr><td><strong>TSV</strong></td><td><code>.tsv</code></td><td>Simple 4-column tabular imports (<code>book\tchapter\tverse\ttext</code>)</td></tr>
     <tr><td><strong>JSON</strong></td><td><code>.json</code></td><td>Custom pipelines &amp; structured pack manifests with license attribution</td></tr>
   </table>
+  </div>
 
   <h2>Public OIA JSON Schema v1</h2>
   <p>Bibleome defines a vendor-neutral inductive study format (<a href="/schemas/oia-v1.schema.json"><code>oia-v1.schema.json</code></a>) for <strong>Observation &rarr; Interpretation &rarr; Application</strong> notes, with optional text-grounded <code>insight</code> summaries and curated <code>hashtags</code> (queryable via <code>GET /api/oia/hashtags</code>). Every observation, thesis, tension, and application must ground itself in explicit <code>{b, c, v}</code> verse references and surface multiple scholarly traditions rather than imposing a single dogmatic reading.</p>
@@ -258,21 +297,26 @@ curl "http://localhost:8080/api/oia/hashtags?lang=zh-HK"</pre><button onclick="c
     <strong>No vendor lock-in:</strong> You can write OIA notes by hand, generate them with any cloud or local LLM, or pair Bibleome with our separate open-source <a href="https://lamellar.org/">Lamellar</a> plate.
   </div>
   <ul>
-    <li><a href="https://github.com/lamellar26/lamellar-pack-bibleome"><strong>lamellar-pack-bibleome</strong></a> (<code>v0.5.2</code>, <a href="https://pypi.org/project/lamellar-pack-bibleome/">PyPI</a>, <a href="https://lamellar.org/bibleome/">docs</a>) — An optional vertical plate for <a href="https://lamellar.org/">Lamellar</a> that runs small local models (Ollama) through a 5-gate deterministic OIA checker, 21 zero-GPU exegetical lenses, I-layer historical/geographical/cultural realia (124 verified bilingual atoms), Plan B <code>context_insight</code>, and pluggable two-machine <a href="https://lamellar.org/duet/"><code>duet</code></a> ensemble arbitration.</li>
+    <li><a href="https://github.com/bibleome/bibleome-mcp"><strong>bibleome-mcp</strong></a> (<code>v2.0.0</code>, <a href="https://bibleome.com/docs/mcp.html">docs</a>, <a href="https://bibleome.com/bench/">benchmark</a>) — Remote Streamable HTTP MCP v2.0 server, <code>&lt;5ms</code> 0-GPU Scripture Truth Compiler, 465 dated 1st-century/ANE cultural codes across all 66 books, 66 Book Cultural Primers, empirical Global Cultural Lenses (<a href="https://bibleome.com/culture/"><code>/culture/</code></a>), and copy-paste starter kits for Claude, Cursor, Gemini CLI, OpenAI Agents SDK, and LangGraph.</li>
+    <li><a href="https://github.com/lamellar26/lamellar-pack-bibleome"><strong>lamellar-pack-bibleome</strong></a> (<code>v0.5.2</code>, <a href="https://pypi.org/project/lamellar-pack-bibleome/">PyPI</a>, <a href="https://lamellar.org/bibleome/">docs</a>) — An optional vertical plate for <a href="https://lamellar.org/">Lamellar</a> that runs small local models (Ollama) through a 5-gate deterministic OIA checker, 21 zero-GPU exegetical lenses, I-layer historical/geographical/cultural realia, Plan B <code>context_insight</code>, and pluggable two-machine <a href="https://lamellar.org/duet/"><code>duet</code></a> ensemble arbitration.</li>
   </ul>
 
-  <h2>Source &amp; License</h2>
+  <h2>Source, License &amp; Contact</h2>
   <p>
+    MCP &amp; Benchmark: <a href="https://github.com/bibleome/bibleome-mcp">github.com/bibleome/bibleome-mcp</a> &middot;
     Core engine: <a href="https://github.com/bibleome/bibleome">github.com/bibleome/bibleome</a> &middot;
+    Full Web Platform (AGPL-3.0): <a href="https://github.com/bibleome/bibleome-web">github.com/bibleome/bibleome-web</a> &middot;
     Open Data: <a href="https://github.com/bibleome/bibleome-data">github.com/bibleome/bibleome-data</a> &middot;
     Website: <a href="https://github.com/bibleome/bibleome.org">github.com/bibleome/bibleome.org</a> &middot;
-    Lamellar OIA plate: <a href="https://github.com/lamellar26/lamellar-pack-bibleome">github.com/lamellar26/lamellar-pack-bibleome</a>.
+    Lamellar OIA plate: <a href="https://github.com/lamellar26/lamellar-pack-bibleome">github.com/lamellar26/lamellar-pack-bibleome</a> &middot;
+    AI Music Showcase: <a href="https://omesong.com">music.bibleome.com</a> (powered by <a href="https://omesong.org">Ome Song</a>).
   </p>
+  <p>Contact / Collaboration: <a href="mailto:bibleome@gmail.com"><strong>bibleome@gmail.com</strong></a></p>
   <p class="small">Released under the Apache License 2.0. Bundled seed data is strictly Public Domain or CC-BY/CC-BY-SA; see <code>COPYRIGHT_AUDIT.md</code> and <code>NOTICE</code> in the core repository for full dataset attribution.</p>
 
   <footer>
     <span>Bibleome &middot; Apache-2.0</span>
-    <span><a href="https://bibleome.com/">Live Demo</a> &middot; <a href="https://github.com/bibleome">GitHub Org</a> &middot; <a href="/schemas/oia-v1.schema.json">OIA Schema</a></span>
+    <span><a href="https://bibleome.com/">Live Demo</a> &middot; <a href="https://github.com/bibleome">GitHub Org</a> &middot; <a href="/schemas/oia-v1.schema.json">OIA Schema</a> &middot; <a href="mailto:bibleome@gmail.com">bibleome@gmail.com</a></span>
   </footer>
 </main>
 <script>
