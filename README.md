@@ -18,3 +18,5 @@ python3 -m http.server 8090
 ## License
 
 Apache License 2.0. See [LICENSE](LICENSE).
+
+- **Maths Lab v5 (Nobel Edition)**: 7 Nobel-Prize frameworks — Shapley Cooperative Game, Wilson RG & GPU Ising Criticality, Parisi Spin-Glass Frustration & Ultrametricity, Onsager-Prigogine Entropy Arrow of Time, Engle-Granger GARCH(1,1) & Cointegration, Arrow-Sen Social Choice & Kemeny-Young Consensus, Nash Equilibrium & Cross-Tradition Schelling Focal Points (`https://bibleome.com/maths/#v5_shapley_rg` · `/api/v1/maths/v5/overview`).
